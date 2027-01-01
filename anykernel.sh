@@ -4,7 +4,7 @@
 ### AnyKernel setup
 # global properties
 properties() { '
-kernel.string=Midori Kernel
+kernel.string=Midori Kernel 7.3
 do.devicecheck=1
 do.modules=0
 do.systemless=0
@@ -151,7 +151,7 @@ EOF
     [ "$(size_of $name)" == "$capacity" ] && matches $name "$STAGE/$name.old"
 }
 
-ui_print "Flashing Midori Kernel..."
+ui_print "Flashing Midori Kernel 7.3..."
 
 # Resolving occasional file system I/O latency issues which may cause binary execution exceptions
 sync
@@ -169,7 +169,7 @@ version=$(grep -aoE 'Linux version [0-9]+\.[0-9]+\.[0-9]+' "$AKHOME/Image" | hea
 [ "$version" ] || abort "Image is not a kernel."
 ui_print "Current kernel: $(uname -r | cut -d- -f1)"
 ui_print "Package kernel: $version"
-ui_print "Package drivers: GrapheneOS $(read_driver release 2)"
+ui_print "Package build: $(read_driver release 2)"
 
 [ "$SLOT" ] && [ "$SLOT" == "$(getprop ro.boot.slot_suffix)" ] || abort "Only the active slot is supported."
 devices=$(ls $MAPPER) && snapshots=$(ls /metadata/ota/snapshots) || abort "Reading the update state failed."
